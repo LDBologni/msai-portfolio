@@ -1,0 +1,12 @@
+{
+  // The Cloudflare Worker for my personal page.
+  "name": "leonardo-bologni",
+  "main": "src/index.js",
+  "compatibility_date": "2025-11-01",
+
+  // My page (index.html, photo.jpg, the project pictures, resume.pdf) is served
+  // straight from this folder. .assetsignore keeps everything private off the internet.
+  "assets": {
+    "directory": "./"
+  }
+}
