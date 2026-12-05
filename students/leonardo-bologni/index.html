@@ -44,6 +44,7 @@
     border: 0; border-radius: 8px; cursor: pointer;
   }
   .contact-form button:hover { filter: brightness(0.92); }
+  .contact-form input.hp { position: absolute; left: -9999px; width: 1px; height: 1px; padding: 0; }
 
   /* Chat box, bottom right corner */
   .chat { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
@@ -172,6 +173,9 @@
       <section class="contact hide-on-github-io" id="contact">
         <h2>Contact me</h2>
         <form class="contact-form" action="/api/contact" method="post">
+          <!-- Hidden box: people never see it, robots tend to fill it in. My Worker refuses the form if it is filled. -->
+          <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
           <label for="contact-name">Name</label>
           <input id="contact-name" name="name" type="text" autocomplete="name" required>
 
@@ -213,7 +217,7 @@
       <input id="chat-input" name="message" type="text" maxlength="500" autocomplete="off" placeholder="Type a message" aria-label="Your message" required>
       <button type="submit">Send</button>
     </form>
-    <p class="chat-note">AI assistant · may be wrong · messages are processed by Google</p>
+    <p class="chat-note">AI assistant · may be wrong · messages are processed by Google Gemini</p>
   </section>
   <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">Chat</button>
 </div>

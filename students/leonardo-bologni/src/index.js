@@ -151,6 +151,10 @@ async function handleContact(request, env) {
     return messagePage("Something is missing", "Please fill in the form and try again.", 400);
   }
   const get = (key) => String(form.get(key) ?? "").trim();
+  // The hidden box must be empty. A filled one means a robot sent the form: refuse it.
+  if (get("website")) {
+    return messagePage("Please check the form", "Your message was not sent.", 400);
+  }
   const name = get("name");
   const phone = get("phone");
   const email = get("email");
@@ -343,7 +347,11 @@ async function answerChat(message, env) {
   if (!response.ok) {
     // Details go to the Worker log only (the key is never in them); the visitor gets a plain message.
     console.error("Gemini refused the request:", response.status, redact(JSON.stringify((data && data.error) || null), env.GEMINI_API_KEY).slice(0, 500));
-    const busy = response.status === 429 || response.status === 503;
+    // 429 = Google's usage limit (for example the daily one) is used up; 402 = prepaid credit is used up.
+    if (response.status === 429 || response.status === 402) {
+      return chatJson({ error: "The assistant has reached its limit for now. Please try again later, or use the \"Contact me\" form." }, 429);
+    }
+    const busy = response.status === 503;
     return chatJson(
       { error: busy ? "The assistant is busy right now. Please try again in a minute." : "Sorry, the assistant could not answer right now." },
       busy ? 503 : 502,
