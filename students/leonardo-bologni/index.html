@@ -28,6 +28,14 @@
   .on-github-io .hide-on-github-io { display: none !important; }
   .assistant-link { margin: 4px 0 18px; font-weight: 600; }
 
+  /* The clip at the top of the page (tall phone-shaped video, plays only when clicked) */
+  .clip { max-width: 360px; margin: 22px auto 8px; padding: 0 16px; text-align: center; }
+  .clip video {
+    display: block; margin: 0 auto; max-width: 100%; height: auto;
+    max-height: min(78vh, 640px); background: #000; border-radius: 14px;
+  }
+  .clip-note { margin: 10px 0 0; font-size: 14px; line-height: 1.4; color: #5b6472; }
+
   /* Contact form */
   .contact { margin-top: 40px; }
   .contact-form { display: grid; gap: 8px; max-width: 560px; }
@@ -84,6 +92,17 @@
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
 </nav>
+
+<!-- ===== My clip, at the very top. preload="none": nothing downloads and nothing plays until a visitor
+     presses play. playsinline: phones play it right here on the page. The subtitles are burned into
+     the picture (made with my video-clipper skill), so there is no separate subtitle file. ===== -->
+<section class="clip" id="clip" aria-label="A 30-second clip from one of my classes">
+  <video controls preload="none" playsinline poster="clip-poster.jpg" aria-describedby="clip-note">
+    <source src="clip.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="clip.mp4">Open the clip</a>.
+  </video>
+  <p class="clip-note" id="clip-note">30 seconds from one of my classes on why soft skills matter when AI automates routine work. Cut and subtitled with my own <em>video-clipper</em> skill. Shown with permission; other people are blurred.</p>
+</section>
 
 <div class="wrap" id="top">
   <div class="cols">
