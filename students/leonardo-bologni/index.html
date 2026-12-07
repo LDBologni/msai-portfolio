@@ -30,6 +30,16 @@
 
   /* The clip at the top of the page (tall phone-shaped video, plays only when clicked) */
   .clip { max-width: 360px; margin: 22px auto 8px; padding: 0 16px; text-align: center; }
+  .clip summary {
+    display: inline-block; padding: 12px 26px; cursor: pointer; list-style: none;
+    font-weight: 700; color: #fff; background: var(--blue, #1a6fe0); border-radius: 999px;
+  }
+  .clip summary::-webkit-details-marker { display: none; }
+  .clip summary:hover { filter: brightness(0.92); }
+  .clip summary:focus-visible { outline: 3px solid #1a1a1a; outline-offset: 3px; }
+  .clip .when-open, .clip details[open] .when-closed { display: none; }
+  .clip details[open] .when-open { display: inline; }
+  .clip details[open] summary { margin-bottom: 14px; }
   .clip video {
     display: block; margin: 0 auto; max-width: 100%; height: auto;
     max-height: min(78vh, 640px); background: #000; border-radius: 14px;
@@ -97,11 +107,24 @@
      presses play. playsinline: phones play it right here on the page. The subtitles are burned into
      the picture (made with my video-clipper skill), so there is no separate subtitle file. ===== -->
 <section class="clip" id="clip" aria-label="A 30-second clip from one of my classes">
-  <video controls preload="none" playsinline poster="clip-poster.jpg" aria-describedby="clip-note">
-    <source src="clip.mp4" type="video/mp4">
-    Your browser cannot play this video. <a href="clip.mp4">Open the clip</a>.
-  </video>
-  <p class="clip-note" id="clip-note">30 seconds from one of my classes on why soft skills matter when AI automates routine work. Cut and subtitled with my own <em>video-clipper</em> skill. Shown with permission; other people are blurred.</p>
+  <!-- The video is hidden until a visitor presses the button (a built-in show/hide control, no extra code). -->
+  <details class="clip-details">
+    <summary>
+      <span class="when-closed">&#9654; Watch my 30-second clip</span>
+      <span class="when-open">&#9660; Hide the clip</span>
+    </summary>
+    <video controls preload="none" playsinline poster="clip-poster.jpg" aria-describedby="clip-note">
+      <source src="clip.mp4" type="video/mp4">
+      Your browser cannot play this video. <a href="clip.mp4">Open the clip</a>.
+    </video>
+    <p class="clip-note" id="clip-note">30 seconds from one of my classes on why soft skills matter when AI automates routine work. Cut and subtitled with my own <em>video-clipper</em> skill. Shown with permission; other people are blurred.</p>
+  </details>
+  <script>
+    // Hiding the clip also stops it, so the sound does not keep playing out of sight.
+    document.querySelector(".clip-details").addEventListener("toggle", function () {
+      if (!this.open) this.querySelector("video").pause();
+    });
+  </script>
 </section>
 
 <div class="wrap" id="top">
